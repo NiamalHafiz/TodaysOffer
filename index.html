@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TodaysOffer - Discover Amazing Deals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">Todays<span>Offer</span></a>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#categories">Categories</a>
+                <a href="#offers">Offers</a>
+                <a href="#" onclick="openModal('loginModal'); return false;">Sign In</a>
+                <a href="#" class="btn btn-primary" onclick="openModal('signupModal'); return false;">Get Started</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="homeView">
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Discover Today's Best Offers</h1>
+                <p>Find amazing deals from top brands and vendors, all in one place</p>
+                <div class="hero-buttons">
+                    <a href="#categories" class="btn btn-light">Browse Offers</a>
+                    <a href="#" class="btn btn-secondary" onclick="openModal('signupModal'); return false;">Create Account</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories" id="categories">
+            <div class="container">
+                <h2 class="section-title">Browse by Category</h2>
+                <div class="category-grid" id="categoryGrid">
+                    <div class="category-card" onclick="filterOffers('clothing')">
+                        <div class="category-icon">👕</div>
+                        <h3>Clothing & Fashion</h3>
+                        <p>Trending apparel and accessories</p>
+                    </div>
+                    <div class="category-card" onclick="filterOffers('mobile')">
+                        <div class="category-icon">📱</div>
+                        <h3>Mobile Phones</h3>
+                        <p>Latest smartphones and deals</p>
+                    </div>
+                    <div class="category-card" onclick="filterOffers('laptop')">
+                        <div class="category-icon">💻</div>
+                        <h3>Laptops & PCs</h3>
+                        <p>Computing devices and accessories</p>
+                    </div>
+                    <div class="category-card" onclick="filterOffers('electronics')">
+                        <div class="category-icon">📺</div>
+                        <h3>Electronics</h3>
+                        <p>TVs, cameras, and gadgets</p>
+                    </div>
+                    <div class="category-card" onclick="filterOffers('home')">
+                        <div class="category-icon">🏠</div>
+                        <h3>Home & Living</h3>
+                        <p>Furniture and home essentials</p>
+                    </div>
+                    <div class="category-card" onclick="filterOffers('beauty')">
+                        <div class="category-icon">💄</div>
+                        <h3>Beauty & Health</h3>
+                        <p>Cosmetics and wellness products</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="offers" id="offers">
+            <div class="container">
+                <h2 class="section-title">Featured Offers</h2>
+                <div class="offers-grid" id="offersGrid">
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="dashboardView" class="dashboard container">
+        <div class="dashboard-header">
+            <h1 id="dashboardWelcome">Welcome to Your Dashboard</h1>
+            <p id="dashboardSubtitle">Manage your offers and account</p>
+        </div>
+
+        <div class="dashboard-nav" id="dashboardNav">
+            </div>
+
+        <div id="dashboardContent">
+            </div>
+    </div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            <h2>Sign In to TodaysOffer</h2>
+            
+            <div class="form-tabs">
+                <button class="form-tab active" onclick="switchTab('consumer-login')">Consumer</button>
+                <button class="form-tab" onclick="switchTab('vendor-login')">Vendor/Brand</button>
+                <button class="form-tab" onclick="switchTab('admin-login')">Admin</button>
+            </div>
+
+            <form id="consumer-login" class="form-content active" onsubmit="handleLogin(event, 'consumer')">
+                <div class="form-group">
+                    <label for="consumer-email">Email</label>
+                    <input type="email" id="consumer-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="consumer-password">Password</label>
+                    <input type="password" id="consumer-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+                <p style="text-align: center; margin-top: 1rem; color: var(--text-gray);">
+                    Don't have an account? <a href="#" onclick="closeModal('loginModal'); openModal('signupModal'); return false;" style="color: var(--primary);">Sign up</a>
+                </p>
+            </form>
+
+            <form id="vendor-login" class="form-content" onsubmit="handleLogin(event, 'vendor')">
+                <div class="form-group">
+                    <label for="vendor-email">Vendor Email</label>
+                    <input type="email" id="vendor-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="vendor-password">Password</label>
+                    <input type="password" id="vendor-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+            </form>
+
+            <form id="admin-login" class="form-content" onsubmit="handleLogin(event, 'admin')">
+                <div class="form-group">
+                    <label for="admin-id">Admin ID</label>
+                    <input type="text" id="admin-id" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('signupModal')">&times;</button>
+            <h2>Create Your Account</h2>
+            
+            <div class="form-tabs">
+                <button class="form-tab active" onclick="switchTab('consumer-signup')">Consumer</button>
+                <button class="form-tab" onclick="switchTab('vendor-signup')">Vendor/Brand</button>
+            </div>
+
+            <form id="consumer-signup" class="form-content active" onsubmit="handleSignup(event, 'consumer')">
+                <div class="form-group">
+                    <label for="consumer-name">Full Name</label>
+                    <input type="text" id="consumer-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="consumer-signup-email">Email</label>
+                    <input type="email" id="consumer-signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="consumer-signup-password">Password</label>
+                    <input type="password" id="consumer-signup-password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="consumer-phone">Phone Number</label>
+                    <input type="tel" id="consumer-phone" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                <p style="text-align: center; margin-top: 1rem; color: var(--text-gray);">
+                    Already have an account? <a href="#" onclick="closeModal('signupModal'); openModal('loginModal'); return false;" style="color: var(--primary);">Sign in</a>
+                </p>
+            </form>
+
+            <form id="vendor-signup" class="form-content" onsubmit="handleSignup(event, 'vendor')">
+                <div class="form-group">
+                    <label for="vendor-business-name">Business Name</label>
+                    <input type="text" id="vendor-business-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="vendor-category">Category</label>
+                    <select id="vendor-category" required>
+                        <option value="">Select Category</option>
+                        <option value="clothing">Clothing & Fashion</option>
+                        <option value="mobile">Mobile Phones</option>
+                        <option value="laptop">Laptops & PCs</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="home">Home & Living</option>
+                        <option value="beauty">Beauty & Health</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="vendor-signup-email">Business Email</label>
+                    <input type="email" id="vendor-signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="vendor-signup-password">Password</label>
+                    <input type="password" id="vendor-signup-password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="vendor-phone">Contact Number</label>
+                    <input type="tel" id="vendor-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="vendor-address">Business Address</label>
+                    <textarea id="vendor-address" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Vendor Account</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TodaysOffer</h3>
+                    <p>Your one-stop destination for the best deals and offers from top brands and vendors.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#offers">Offers</a></li>
+                        <li><a href="#" onclick="openModal('loginModal'); return false;">Sign In</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>For Vendors</h3>
+                    <ul>
+                        <li><a href="#" onclick="openModal('signupModal'); switchTab('vendor-signup'); return false;">Register as Vendor</a></li>
+                        <li><a href="#" onclick="openModal('loginModal'); switchTab('vendor-login'); return false;">Vendor Login</a></li>
+                        <li><a href="#">Vendor Guidelines</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TodaysOffer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script>
+        // --- 1. SUPABASE CONNECTION ---
+        const supabaseUrl = 'https://kilapbockdkqcghyznbc.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtpbGFwYm9ja2RrcWNnaHl6bmJjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyODg2ODcsImV4cCI6MjA5Mjg2NDY4N30.z_PeP0_m1RWNr2Q8zCmkKTa1qliiyjGL2ivY2RI4ws4'; // <-- PASTE YOUR KEY HERE
+        
+        // Initialize Supabase
+       const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        // --- 2. HELPER FUNCTION (This was missing!) ---
+        function getCategoryIcon(category) {
+            const icons = {
+                'clothing': '👕',
+                'mobile': '📱',
+                'laptop': '💻',
+                'electronics': '📺',
+                'home': '🏠',
+                'beauty': '💄'
+            };
+            return icons[category] || '🎁';
+        }
+
+        // --- 3. FETCH DATA FUNCTION ---
+        async function fetchRealOffers() {
+            try {
+                console.log("Attempting to connect to Supabase...");
+                
+                // FIX: Use the new supabaseClient variable here
+                const { data: realOffers, error } = await supabaseClient
+                    .from('offers')
+                    .select('*, vendors(business_name)')
+                    .eq('status', 'active');
+
+                // If Supabase throws an error, log it
+                if (error) throw error;
+                console.log("Success! Data received:", realOffers);
+
+                // Find the grid container
+                const offersGrid = document.getElementById('offersGrid');
+                if (!offersGrid) {
+                    console.error("Could not find the 'offersGrid' div in your HTML.");
+                    return;
+                }
+
+                // If no offers exist yet
+                if (!realOffers || realOffers.length === 0) {
+                    offersGrid.innerHTML = '<p style="text-align:center; grid-column:1/-1;">No active offers right now.</p>';
+                    return;
+                }
+
+                // Inject the HTML into the page
+                offersGrid.innerHTML = realOffers.map(offer => `
+                    <div class="offer-card">
+                        <div class="offer-image">${getCategoryIcon(offer.category)}</div>
+                        <div class="offer-content">
+                            <span class="offer-badge">${offer.discount}% OFF</span>
+                            <h3 class="offer-title">${offer.title}</h3>
+                            <p class="offer-description">${offer.description}</p>
+                            <div class="offer-footer">
+                                <div>
+                                    <div class="offer-price">৳${offer.price}</div>
+                                    <div class="offer-vendor">${offer.vendors ? offer.vendors.business_name : 'Unknown Vendor'}</div>
+                                </div>
+                                <button class="btn btn-primary" onclick="alert('Please sign in to view details')">View Deal</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+            } catch (err) {
+                console.error("FAILED to fetch data:", err.message);
+                document.getElementById('offersGrid').innerHTML = '<p style="color:red; text-align:center; grid-column:1/-1;">Error connecting to database. Please check the browser console.</p>';
+            }
+        }
+
+        // --- 4. RUN ON LOAD ---
+        // This ensures the code only runs after your HTML has fully loaded
+        document.addEventListener('DOMContentLoaded', fetchRealOffers);
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>
